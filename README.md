@@ -21,3 +21,7 @@ The planner does not verify completed work; check-ins are self-reported. Fitness
 ## Hosting
 
 Daymark is a static site hosted by GitHub Pages. No backend or build-time secret is used. To preview locally, serve this folder with any static file server and open its local address.
+
+## QA plan
+
+The planner checks and their results are recorded in [TEST_PLAN.md](TEST_PLAN.md).
