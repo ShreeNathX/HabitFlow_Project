@@ -1,9 +1,13 @@
+import os
+
 from flask import Flask
 from extensions import db, login_manager
 
 def create_app():
     app = Flask(__name__)
-    app.config['SECRET_KEY'] = 'habit-tracker-secret-2024'
+    app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY')
+    if not app.config['SECRET_KEY']:
+        raise RuntimeError('Set FLASK_SECRET_KEY before starting the Flask app.')
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///habits.db'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -32,4 +36,4 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    app.run(debug=True)
+    app.run(debug=False)
