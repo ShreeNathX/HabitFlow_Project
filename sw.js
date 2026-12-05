@@ -1,4 +1,4 @@
-const CACHE = "daymark-static-v3";
+const CACHE = "daymark-static-v4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
@@ -7,7 +7,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("daymark-static-") && key !== CACHE).map(key => caches.delete(key)))));
   self.clients.claim();
 });
 
