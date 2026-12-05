@@ -1,4 +1,4 @@
-const CACHE = "daymark-static-v5";
+const CACHE = "daymark-static-v6";
 const SHELL = ["./", "./index.html", "./daymark.css", "./manifest.webmanifest"];
 
 self.addEventListener("install", event => {
