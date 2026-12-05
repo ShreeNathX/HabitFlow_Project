@@ -23,3 +23,7 @@ Scope: the static Daymark goal form, Gemini plan generation, daily check-ins, fa
 6. **Pass:** The built-in browser saved the supplied key for the tab, generated the Python plan, showed its assessment and all 30 daily tasks, and completed the Day 1 check-in. After reload, the plan and check-in remained available and Privacy still reported a tab-session key. The browser session did not expose the key in page output.
 7. **Pass:** In the built-in browser, Gemini tailored the 14-day beginner fitness plan to walking, gentle strength, and recovery; the 7-day guitar plan to chord practice and a simple performance; and the 14-day career plan to a small data project and interview preparation. Assessments reflected the different timelines, and task lengths stayed within 30, 15, and 30 minutes respectively.
 8. **Pass:** The published app now provides an accessible selector for each saved goal. Switching from Python (1 completed day) to Fitness (0 completed days) showed each goal’s own Day 1 and progress. The selected Fitness plan remained active after reload.
+
+## Automated checks (2026-12-06)
+
+The Pages workflow now runs `node --test tests/app.test.cjs` before packaging. All six checks pass locally. They cover stylesheet packaging and worker caching, local date keys, the ended-plan state, delete confirmation and cancellation, a year of fallback tasks across three goal types, and timeout fallback behavior using a synthetic test key.
