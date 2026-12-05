@@ -62,6 +62,7 @@ test('the deployed page includes its stylesheet and worker cache shell', () => {
   const workflow = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
   const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   assert.match(html, /href="\.\/daymark\.css"/);
+  assert.doesNotMatch(html, /data-view="today">Today <span>/);
   assert.match(workflow, /cp index\.html daymark\.css sw\.js manifest\.webmanifest _site\//);
   assert.match(worker, /"\.\/daymark\.css"/);
   assert.doesNotMatch(worker, /keys\.filter\(key => key !== CACHE/);

@@ -83,7 +83,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 .nav button:hover, .nav button.active { background: #eeeee6; color: var(--ink); }
 .nav button.active { font-weight: 650; }
-.nav button span { float: right; color: var(--muted); font-size: 11px; }
 .nav button:last-child {
   margin-top: 12px;
   background: var(--forest);
