@@ -10,6 +10,8 @@ Scope: the static Daymark goal form, Gemini plan generation, daily check-ins, fa
 4. **Provider failure:** Return a provider error. The app should save a local fallback plan and preserve check-ins.
 5. **Credential handling:** Keep the key in tab session storage only, clear it on request, and keep it out of local storage, files, and Git history.
 6. **Browser presentation:** Confirm the form, Privacy setup, plan list, and tracker in the built-in browser.
+7. **Goal variety:** Generate fitness, creative, and career plans with different day and time limits. Assessments and tasks should fit each goal and respect the limits.
+8. **Multiple saved goals:** Select a previously saved goal and confirm its daily challenge, plan, and check-ins are shown.
 
 ## Execution results (2026-12-05)
 
@@ -19,3 +21,4 @@ Scope: the static Daymark goal form, Gemini plan generation, daily check-ins, fa
 4. **Pass:** A simulated provider error produced a 30-day local fallback and preserved the existing check-in.
 5. **Pass:** The harness confirmed the synthetic test key stayed in session storage, was clearable, and did not enter local storage. A credential-pattern scan found no key in the worktree or the previously pushed commit.
 6. **Pass:** The built-in browser saved the supplied key for the tab, generated the Python plan, showed its assessment and all 30 daily tasks, and completed the Day 1 check-in. After reload, the plan and check-in remained available and Privacy still reported a tab-session key. The browser session did not expose the key in page output.
+7. **Pass:** In the built-in browser, Gemini tailored the 14-day beginner fitness plan to walking, gentle strength, and recovery; the 7-day guitar plan to chord practice and a simple performance; and the 14-day career plan to a small data project and interview preparation. Assessments reflected the different timelines, and task lengths stayed within 30, 15, and 30 minutes respectively.
